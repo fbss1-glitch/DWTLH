@@ -1,0 +1,100 @@
+/* ============================================
+   CASTELO — estilos das áreas relacionadas ao
+   castelo no THE LAST HERO
+   ============================================
+   Este arquivo é carregado junto com o jogar.css
+   pelo layout da rota /jogar.
+
+   OBS: a animação "popup-entrada" usada abaixo
+   está definida em jogar.css.
+*/
+
+/* ---------------- TILE DO CASTELO ---------------- */
+
+/* castelo: o objetivo final do herói */
+.palco-jogo td.objetivo {
+    height: 50px;
+    width: 50px;
+    background-image:
+        url("/images/castelo_1x.png"),
+        url("/images/grama_rala.png");
+    background-size: contain, cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+}
+
+/* ---------------- JANELA DE VITÓRIA ---------------- */
+
+/* abre quando o herói entra no castelo com todos os
+   dragões derrotados, congelando a partida por baixo */
+.palco-jogo .janela-vitoria {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(6, 6, 20, 0.7);
+    animation: popup-entrada 0.25s ease-out;
+}
+
+.palco-jogo .janela-vitoria-caixa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    max-width: min(90vw, 420px);
+    padding: 28px 36px;
+    background: rgba(6, 6, 43, 0.96);
+    border: 3px solid #f7b500;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+    text-align: center;
+}
+
+.palco-jogo .janela-vitoria-cena {
+    width: 180px;
+    max-width: 70%;
+    image-rendering: pixelated;
+}
+
+.palco-jogo .janela-vitoria-texto {
+    margin: 0;
+    color: #f7b500;
+    font-size: 22px;
+    font-weight: bold;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.palco-jogo .janela-vitoria-botoes {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.palco-jogo .botao-vitoria {
+    padding: 10px 22px;
+    background: #f7b500;
+    border: none;
+    border-radius: 6px;
+    color: #1a1030;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.palco-jogo .botao-vitoria:hover {
+    background: #ffd24d;
+}
+
+.palco-jogo .botao-vitoria-secundario {
+    background: transparent;
+    border: 2px solid #f7b500;
+    color: #f7b500;
+}
+
+.palco-jogo .botao-vitoria-secundario:hover {
+    background: rgba(247, 181, 0, 0.15);
+}

@@ -1,0 +1,459 @@
+/* =====================================================
+   JOGAR — estilos da interface do jogo (mapa, HUD,
+   controles, painéis e responsividade). Todo o CSS é
+   escopado em .palco-jogo para não vazar para as
+   outras páginas
+   ===================================================== */
+
+/* ---------------- PALCO (fundo da tela) ---------------- */
+
+.palco-jogo {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 100vh;
+    padding: 1px 0;
+    /* degradê preto fosco: cinza-chumbo no topo afinando até preto puro */
+    background: linear-gradient(180deg, #2b2b2e 0%, #171718 45%, #000000 100%);
+}
+
+/* ---------------- LAYOUT: mapa + painel lado a lado ---------------- */
+
+.palco-jogo .area-jogo {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 26px;
+    padding: 0 16px;
+}
+
+.palco-jogo .coluna-mapa {
+    flex-shrink: 0;
+}
+
+.palco-jogo table {
+    margin-left: auto;
+    margin-right: auto;
+    border-collapse: collapse;
+}
+
+/* ---------------- CABEÇALHO (banner do jogo) ---------------- */
+
+/* faixa escura com brasão, títulos e selo do reino */
+.palco-jogo .cabecalho-jogo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    max-width: 960px;
+    margin: 18px auto 14px;
+    padding: 14px 24px;
+    background: linear-gradient(180deg, #2a2a33, #0e0e13);
+    border: 1px solid #3d3d48;
+    border-radius: 6px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+    text-align: left;
+}
+
+/* brasão desenhado em SVG */
+.palco-jogo .cabecalho-brasao {
+    flex-shrink: 0;
+    width: 84px;
+    height: 84px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
+}
+
+/* título dourado com brilho */
+.palco-jogo .cabecalho-titulo {
+    color: #d4af37;
+    background: linear-gradient(180deg, #f5d76e 20%, #c9971c 55%, #8a6a12);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 40px;
+    font-weight: bold;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+
+.palco-jogo .cabecalho-subtitulo {
+    color: #cfd2d8;
+    font-size: 15px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+/* selo do reino, empurrado para a borda direita */
+.palco-jogo .cabecalho-selo {
+    margin-left: auto;
+    padding: 10px 18px;
+    background-color: #17171d;
+    border: 1px solid #d4af37;
+    border-radius: 4px;
+    color: #d4af37;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* em telas pequenas o banner vira coluna e o selo vai para baixo */
+@media (max-width: 700px) {
+    .palco-jogo .cabecalho-jogo {
+        flex-direction: column;
+        gap: 10px;
+        margin: 12px 10px;
+        padding: 14px 12px;
+        text-align: center;
+    }
+
+    .palco-jogo .cabecalho-brasao {
+        width: 64px;
+        height: 64px;
+    }
+
+    .palco-jogo .cabecalho-titulo {
+        font-size: 26px;
+        letter-spacing: 3px;
+    }
+
+    .palco-jogo .cabecalho-subtitulo {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .palco-jogo .cabecalho-selo {
+        margin-left: 0;
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+}
+
+/* ---------------- TILES DO MAPA (pixel art) ----------------
+   Grama rala = caminho onde se anda
+   Moitas sobre grama = parede */
+
+/* célula caminhável: grama rala */
+.palco-jogo td.celula {
+    height: 50px;
+    width: 50px;
+    background-color: #6cc29a;
+    background-image: url("/images/grama_rala.png");
+    background-size: cover;
+    image-rendering: pixelated;
+}
+
+/* parede: moita com fundo transparente sobre a grama (obstáculo) */
+.palco-jogo td.bloco {
+    height: 50px;
+    width: 50px;
+    background-color: #6cc29a;
+    background-image:
+        url("/images/moita_sprite_transparente.png"),
+        url("/images/grama_rala.png");
+    background-size: contain, cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+}
+
+/* lago: água com vitórias-régias transparente sobre a grama (obstáculo) */
+.palco-jogo td.lago {
+    height: 50px;
+    width: 50px;
+    background-color: #6cc29a;
+    background-image:
+        url("/images/lago_sprite_transparente.png"),
+        url("/images/grama_rala.png");
+    background-size: contain, cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+}
+
+/* castelo: movido para castelo.css */
+
+/* ---------------- HERÓI, DRAGÕES E ITENS ---------------- */
+
+/* célula do herói: grama rala com o sprite do cavaleiro por cima */
+.palco-jogo .celula-personagem {
+    height: 50px;
+    width: 50px;
+    background-color: #6cc29a;
+    background-image: url("/images/grama_rala.png");
+    background-size: cover;
+    image-rendering: pixelated;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.palco-jogo .celula-personagem img {
+    width: 44px;
+    height: 44px;
+    image-rendering: pixelated;
+    vertical-align: middle;
+}
+
+/* célula do dragão: terra com o sprite e a mini barra de vida */
+.palco-jogo .celula-inimigo {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.palco-jogo .sprite-inimigo {
+    width: 48px;
+    height: 40px;
+    image-rendering: pixelated;
+    vertical-align: middle;
+}
+
+/* dragão BOSS: roxo e maior, guardando o castelo */
+.palco-jogo .sprite-boss {
+    width: 44px;
+    height: 44px;
+    filter: drop-shadow(0 0 3px rgba(120, 40, 160, 0.9));
+}
+
+/* o sprite do boss olha pra esquerda: espelha quando vai pra direita */
+.palco-jogo .virado-para-direita {
+    transform: scaleX(-1);
+}
+
+/* mini barra de vida sobre cada dragão */
+.palco-jogo .barra-dragao {
+    width: 40px;
+    height: 5px;
+    margin: 1px auto 0;
+    background-color: rgba(90, 58, 26, 0.6);
+    border: 1px solid #5a3a1a;
+}
+
+.palco-jogo .barra-dragao-recheio {
+    height: 100%;
+    background-color: #d02a2a;
+    transition: width 0.25s;
+}
+
+.palco-jogo .sprite-boss + .barra-dragao {
+    width: 44px;
+}
+
+/* moeda colecionável no mapa */
+.palco-jogo .celula-moeda {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.palco-jogo .sprite-moeda {
+    width: 34px;
+    height: 34px;
+    image-rendering: pixelated;
+    vertical-align: middle;
+}
+
+/* poção colecionável no mapa */
+.palco-jogo .sprite-pocao {
+    width: 34px;
+    height: 34px;
+    image-rendering: pixelated;
+    vertical-align: middle;
+}
+
+/* ---------------- MENSAGENS ---------------- */
+
+/* pop-up de mensagens: fixo no topo da tela, fora do fluxo da página,
+   para não empurrar nem "quebrar" o mapa quando aparece */
+.palco-jogo .pop-up-mensagem {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    max-width: min(90vw, 560px);
+    padding: 12px 24px;
+    background: rgba(6, 6, 43, 0.92);
+    border: 2px solid #f7b500;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+    text-align: center;
+    color: #ff6b6b;
+    font-weight: bold;
+    text-shadow: 2px 2px 0 #000;
+    pointer-events: none;
+    animation: popup-entrada 0.2s ease-out;
+}
+
+@keyframes popup-entrada {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* janela de vitória e botões: movidos para castelo.css */
+
+/* ---------------- CENA DE BATALHA ---------------- */
+
+.palco-jogo .cena-batalha {
+    display: block;
+    margin: 10px auto;
+    width: 320px;
+    max-width: 90%;
+    image-rendering: pixelated;
+    border: 3px solid rgb(6, 6, 43);
+}
+
+/* ---------------- PAINEL DO HERÓI ---------------- */
+
+/* mesmo estilo dos botões do menu inicial */
+.palco-jogo .painel-heroi {
+    width: 230px;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    background-color: #1e212c;
+    border: 3px solid rgb(6, 6, 43);
+    color: #f0cd08;
+    text-align: center;
+}
+
+.palco-jogo .painel-titulo {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.palco-jogo .retrato-heroi {
+    width: 72px;
+    height: 72px;
+    image-rendering: pixelated;
+    margin-bottom: 8px;
+}
+
+.palco-jogo .status-linha {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    margin: 6px 0;
+}
+
+.palco-jogo .barra-status {
+    height: 14px;
+    background-color: rgba(6, 6, 43, 0.6);
+    border: 2px solid rgb(6, 6, 43);
+}
+
+.palco-jogo .barra-vida {
+    height: 100%;
+    background-color: #d02a2a;
+    transition: width 0.25s;
+}
+
+.palco-jogo .controles {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ---------------- BOTÃO DE VOLTAR AO MENU ---------------- */
+
+.palco-jogo .menu {
+    display: block;
+    font-size: 26px;
+    width: 20%;
+    padding: 6px 0;
+    margin: 0 auto;
+    background-color: #1e212c;
+    border: 3px solid rgb(6, 6, 43);
+    text-align: center;
+    text-decoration: none;
+    color: #f0cd08;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.palco-jogo .menu:hover {
+    background-color: #a5a6e4;
+}
+
+.palco-jogo .menu:visited {
+    color: rgb(167, 138, 10);
+}
+
+/* ---------------- CONTROLES DE TOQUE (abaixo do mapa) ---------------- */
+
+/* campo de setas + ações, sempre visível (útil no toque e no mouse) */
+.palco-jogo .controles-toque {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 28px;
+    padding: 14px 0 8px;
+}
+
+/* direcional em cruz: cima em cima; esquerda, baixo e direita embaixo */
+.palco-jogo .direcoes-toque {
+    display: grid;
+    grid-template-columns: repeat(3, 58px);
+    grid-template-rows: repeat(2, 58px);
+    gap: 6px;
+}
+
+.palco-jogo .botao-cima { grid-column: 2; grid-row: 1; }
+.palco-jogo .botao-esquerda { grid-column: 1; grid-row: 2; }
+.palco-jogo .botao-baixo { grid-column: 2; grid-row: 2; }
+.palco-jogo .botao-direita { grid-column: 3; grid-row: 2; }
+
+.palco-jogo .acoes-toque {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.palco-jogo .botao-toque {
+    min-width: 58px;
+    min-height: 58px;
+    padding: 6px 10px;
+    background-color: #1e212c;
+    border: 3px solid #f7b500;
+    border-radius: 10px;
+    color: #f7b500;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.palco-jogo .botao-toque:active {
+    background-color: #353a4d;
+}
+
+/* ---------------- RESPONSIVO (celular) ---------------- */
+
+@media (max-width: 600px) {
+    .palco-jogo .menu {
+        width: 80%;
+        font-size: 19px;
+    }
+
+    .palco-jogo .painel-heroi {
+        width: 100%;
+    }
+
+    /* no celular os controles ficam mais colados no mapa */
+    .palco-jogo .controles-toque {
+        gap: 20px;
+        padding: 10px 0 4px;
+    }
+}
