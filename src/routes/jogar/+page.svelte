@@ -480,33 +480,8 @@
 
 </script>
 
-<!-- cabeçalho estilo banner: brasão, título dourado e selo do reino -->
+<!-- cabeçalho estilo banner: título dourado e selo do reino -->
 <header class="cabecalho-jogo">
-    <svg class="cabecalho-brasao" viewBox="0 0 64 64" aria-hidden="true">
-        <!-- espadas cruzadas atrás do escudo -->
-        <g stroke="#9aa0aa" stroke-width="3" stroke-linecap="round">
-            <line x1="12" y1="8" x2="52" y2="56" />
-            <line x1="52" y1="8" x2="12" y2="56" />
-        </g>
-        <g fill="#6b7078">
-            <rect x="8" y="4" width="8" height="3" rx="1" transform="rotate(45 12 8)" />
-            <rect x="48" y="4" width="8" height="3" rx="1" transform="rotate(-45 52 8)" />
-        </g>
-        <!-- capa vermelha atrás do escudo -->
-        <path d="M14 18 C8 30 10 44 20 52 L24 48 C17 41 15 30 19 21 Z" fill="#7a1420" />
-        <path d="M50 18 C56 30 54 44 44 52 L40 48 C47 41 49 30 45 21 Z" fill="#7a1420" />
-        <!-- escudo -->
-        <path d="M32 12 L52 18 V33 C52 45 43 53 32 57 C21 53 12 45 12 33 V18 Z"
-              fill="#8c1c1c" stroke="#d4af37" stroke-width="3" />
-        <!-- dragão dourado estilizado no escudo -->
-        <path d="M24 40 C22 34 26 29 32 29 C37 29 39 26 38 23 C41 24 43 27 42 31
-                 C41 35 37 36 34 36 C30 36 28 38 29 41 C26 42 24 42 24 40 Z"
-              fill="#e8b83a" />
-        <circle cx="36.5" cy="24.5" r="0.9" fill="#3a0d0d" />
-        <!-- coroa -->
-        <path d="M23 10 L26 3 L32 8 L38 3 L41 10 Z" fill="#d4af37" stroke="#8a6a12" stroke-width="1" />
-    </svg>
-
     <div class="cabecalho-titulos">
         <h1 class="cabecalho-titulo">The Last Hero</h1>
         <p class="cabecalho-subtitulo">The Journey Through Alefgard</p>
@@ -624,10 +599,10 @@
             <li>Space — attack</li>
             <li>C — drink potion</li>
         </ul>
+
+        <a class="menu" href="/">Back to menu</a>
     </aside>
 </div>
-
-<a class="menu" href="/">Back to menu</a>
 
 {#if mensagem}
     <div class="pop-up-mensagem">{mensagem}</div>
@@ -637,10 +612,10 @@
     <div class="janela-vitoria">
         <div class="janela-vitoria-caixa">
             <img class="janela-vitoria-cena" src="/images/castelo_1x.png" alt="Castle">
-            <p class="janela-vitoria-texto">Parabéns pela conquista!<br>Você chegou ao castelo</p>
+            <p class="janela-vitoria-texto">Congratulations on your achievement!<br>You reached the castle</p>
             <div class="janela-vitoria-botoes">
-                <button class="botao-vitoria" on:click={jogarDeNovo}>Jogar de novo</button>
-                <button class="botao-vitoria botao-vitoria-secundario" on:click={voltarAoMenu}>Voltar ao menu</button>
+                <button class="botao-vitoria" on:click={jogarDeNovo}>Play again</button>
+                <button class="botao-vitoria botao-vitoria-secundario" on:click={voltarAoMenu}>Back to menu</button>
             </div>
         </div>
     </div>
